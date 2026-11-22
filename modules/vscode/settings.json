@@ -17,17 +17,32 @@
     "Caddyfile": "plaintext"
   },
   "workbench.experimental.modernUI": true,
+  // Formatters
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt",
     "editor.rulers": [80]
   },
   "[markdown]": {
-    "editor.rulers": [80],
     "editor.wordWrap": "off"
   },
   "[nix]": {
     "editor.defaultFormatter": "jnoortheen.nix-ide"
   },
-  // -- end manually configured section -- 
-  "workbench.colorTheme": "Mellow-Minimal"
+  "[c]": {
+    "editor.rulers": [80],
+    "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  // -- end manually configured section --
+  "workbench.colorTheme": "Mellow-Minimal",
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://spec.openapis.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://biomejs.dev": true
+  }
 }

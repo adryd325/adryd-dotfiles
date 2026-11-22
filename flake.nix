@@ -84,6 +84,7 @@
           moonlight-launcher = pkgs.callPackage ./nix/packages/moonlight-launcher {
             fenix = inputs.fenix.packages."${system}";
           };
+          ida-pro = pkgs.callPackage ./nix/packages/ida-pro { };
         }
       );
 

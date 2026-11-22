@@ -1,18 +1,37 @@
+## PERSONAL INFRA
 Host lemon
-  HostName 10.142.0.2
+  HostName lemon.in.adryd.net
+  User adryd
 
 Host elemon
-  HostName 10.142.0.2
+  HostName lemon
   ProxyJump adryd.com
 
+Host router
+  HostName router.in.adryd.net
+  User admin
+  Port 23
+
+Host radio-streamer
+  HostName radio-streamer.in.adryd.net
+  User adryd
+
+# Lemon Containers
+Host files
+  HostName files.in.adryd.net
+  User root
+
+Host web
+  HostName web.in.adryd.net
+  User root
+
+# Hetzner
 Host storage-box-1
   HostName u620994.your-storagebox.de
   Port 23
   User u620994
   ServerAliveInterval 10
   ServerAliveCountMax 30
-  # Humber eduroam blocks port 23
-  ProxyJump adryd.com
 
 Host borg-framework-13
   HostName u620994-sub1.your-storagebox.de
@@ -21,15 +40,25 @@ Host borg-framework-13
   ServerAliveInterval 10
   ServerAliveCountMax 30
 
-# lemon containers
+## QUEER COMPUTER CLUB
+Host quecey-house
+  HostName quecey.ca
+  Port 4422
+  User adryd
 
-Host files
-  HostName 10.142.0.104
-  User root
+Host quecey-house-local
+  HostName queercomputerclub.ca
+  Port 4422
+  User adryd-local
 
-# work infra
+Host quecey-cottage
+  HostName quecey-cottage.quecey.ca
+  User adryd
+
+## HUMBER WORK INFRA
 Host proxmox1
   HostName humberbcti.ca
+  User adryd
   Port 2814
 
 Host unity1

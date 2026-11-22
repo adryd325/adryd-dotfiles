@@ -12,8 +12,8 @@
 {
   imports = [
     "${modulesPath}/installer/scan/not-detected.nix"
-    "${ar_dir}/modules/nixos-desktop/nixos/services/syncthing.nix"
-    "${ar_dir}/modules/nixos-desktop/nixos/services/borg.nix"
+    ./services
+    ./desktop
     ./home-manager.nix
   ];
 
@@ -52,6 +52,7 @@
   environment.systemPackages = with pkgs; [
     nixfmt
     discord
+    discord-canary
     parsec-bin
     telegram-desktop
     signal-desktop
@@ -77,8 +78,20 @@
     inkscape
     gimp
     chromium
+    gnomeExtensions.system-monitor
+    dnsutils # dig command
+    gcc # readelf
     self.packages.${system}.moonlight-launcher
+    self.packages.${system}.ida-pro
+
+    nodejs
+    pnpm
   ];
+
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    NIXPKGS_ALLOW_UNFREE = "1";
+  };
 
   programs.nh = {
     enable = true;
@@ -95,40 +108,8 @@
     polkitPolicyOwners = [ "${username}" ];
   };
 
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-
   systemd.oomd.enable = true;
   boot.kernel.sysctl."kernel.sysrq" = 1;
-
-  # services.desktopManager.pantheon.enable = true;
-  # services.xserver.displayManager.lightdm.enable = true;
-  # services.xserver.enable = true;
-
-  # services.displayManager.ly = {
-  #   enable = true;
-  #   x11Support = false;
-  #   settings = {
-
-  #   };
-  # };
-
-  # xdg.portal = {
-  #   enable = true;
-  #   extraPortals = with pkgs; [
-  #     xdg-desktop-portal-gtk
-  #     kdePackages.xdg-desktop-portal-kde
-  #   ];
-
-  #   config.common = {
-  #     default = [
-  #       "gtk"
-  #       "kde"
-  #     ];
-  #     "org.freedesktop.impl.portal.Secret" = [ "kde" ];
-  #     "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
-  #   };
-  # };
 
   virtualisation.docker = {
     enable = true;
@@ -153,18 +134,6 @@
     ];
   };
 
-  users.users."work-profile" = {
-    isNormalUser = true;
-    description = "work-profile";
-    initialPassword = "Passw0rd";
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-      "dialout"
-      "docker"
-    ];
-  };
-
   nix = {
     settings = {
       # flakes and nix command enabled in common
@@ -173,6 +142,8 @@
 
       substituters = [ ];
       trusted-public-keys = [ ];
+
+      cores = 2; # dont kill my system when rebuilding
     };
 
     optimise = {
@@ -181,7 +152,7 @@
     };
 
     gc = {
-      automatic = false;
+      automatic = true;
       dates = "weekly";
       options = "--delete-older-than 10d";
     };
@@ -204,57 +175,6 @@
   environment.extraInit = ''
     export XDG_DATA_DIRS="$XDG_DATA_DIRS:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
   '';
-
-  services = {
-    # avahi required for service discovery
-    avahi.enable = true;
-
-    printing.enable = true;
-    fprintd.enable = true;
-    gpm.enable = true;
-    flatpak.enable = true;
-    openssh = {
-      enable = true;
-      openFirewall = true;
-      settings = {
-        PasswordAuthentication = true;
-        KbdInteractiveAuthentication = false;
-        PermitRootLogin = "no";
-        AllowUsers = [ "${username}" ];
-        MaxAuthTries = 4;
-        PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
-      };
-    };
-
-    tuned.enable = true;
-
-    pipewire = {
-      enable = true;
-
-      alsa.enable = true;
-      pulse.enable = true;
-      wireplumber.enable = true;
-
-      # opens UDP ports 6001-6002
-      raopOpenFirewall = true;
-
-      extraConfig.pipewire = {
-        "10-airplay" = {
-          "context.modules" = [
-            {
-              name = "libpipewire-module-raop-discover";
-
-              # increase the buffer size if you get dropouts/glitches
-              # args = {
-              #   "raop.latency.ms" = 500;
-              # };
-            }
-          ];
-        };
-      };
-    };
-
-  };
 
   stylix.enable = true;
   stylix.autoEnable = false;
@@ -290,10 +210,6 @@
 
   stylix.polarity = "dark";
 
-  stylix.opacity = {
-    applications = 0.8;
-  };
-
   stylix.fonts = {
     sizes = {
       applications = 10;
@@ -320,4 +236,23 @@
   stylix.targets.gtk.enable = true;
   stylix.targets.nixos-icons.enable = true;
   stylix.targets.fontconfig.enable = true;
+
+  networking.nameservers = [
+    "8.8.8.8"
+    "8.8.4.4"
+  ];
+
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNSSEC = "true";
+      Domains = [ "~." ];
+      DNSOverTLS = "opportunistic";
+      FallbackDNS = [
+        "8.8.8.8#dns.google"
+        "8.8.4.4#dns.google"
+      ];
+    };
+  };
+
 }

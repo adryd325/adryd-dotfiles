@@ -27,3 +27,11 @@
 [merge]
   tool = meld
   conflictstyle = zdiff3
+
+[sendemail]
+  smtpserver = smtp.fastmail.com
+  smtpuser = me@adryd.com
+  smtpencryption = ssl
+  smtpserverport = 465
+
+# Watch out before committing that IDA hasn't added it's teams bullshit here
