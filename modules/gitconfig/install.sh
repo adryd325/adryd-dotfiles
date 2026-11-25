@@ -5,7 +5,7 @@ source ../../lib.sh
 AR_MODULE="gitconfig"
 
 ar::log info "Installing gitconfig"
-ar::install_symlink "./gitconfig" "${HOME}/.gitconfig"
+ar::install_file "./gitconfig" "${HOME}/.gitconfig"
 
 ar::log info "Installing global gitignore"
-ar::install_symlink "./gitignore" "${HOME}/.gitignore"
+ar::install_file "./gitignore" "${HOME}/.gitignore"
