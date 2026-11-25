@@ -1,7 +1,7 @@
 html {
-  --font-primary: "Comic Sans MS", "Noto Sans", sans-serif !important;
+  /* --font-primary: "Comic Sans MS", "Noto Sans", sans-serif !important;
   --font-display: "Comic Sans MS", "Noto Sans", sans-serif !important;
-  --font-headline: "Comic Sans MS", "Noto Sans", sans-serif !important;
+  --font-headline: "Comic Sans MS", "Noto Sans", sans-serif !important; */
   /* Discord is silly and doesn't actually use the --font-code variable... FUN!
    * they should really ship their own monospace font */
   --font-code: "Comic Code", monospace !important;
