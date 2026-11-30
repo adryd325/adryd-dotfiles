@@ -26,7 +26,6 @@ let
   );
 in
 {
-  # TODO: Add environment variable AR_GL_VM_OPTS="-device virtio-vga-gl,hostmem=4G -display spice-app,gl=on -vga none"
   xdg.desktopEntries = {
     moonlight = mkEntry "stable" "Stable";
     moonlight-canary = mkEntry "canary" "Canary";
