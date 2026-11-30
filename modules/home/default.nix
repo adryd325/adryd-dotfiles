@@ -26,20 +26,9 @@ let
   );
 in
 {
+  # TODO: Add environment variable AR_GL_VM_OPTS="-device virtio-vga-gl,hostmem=4G -display spice-app,gl=on -vga none"
   xdg.desktopEntries = {
     moonlight = mkEntry "stable" "Stable";
     moonlight-canary = mkEntry "canary" "Canary";
   };
-
-  stylix.polarity = "light";
-  stylix.enableReleaseChecks = false;
-
-  stylix.targets.gtk.enable = true;
-  stylix.targets.gnome.enable = true;
-  stylix.targets.xresources.enable = true;
-  stylix.targets.fcitx5.enable = true;
-  stylix.targets.firefox.enable = true;
-  # stylix.targets.nixos-icons.enable = true;
-  # stylix.targets.fontconfig.enable = true;
-
 }

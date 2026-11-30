@@ -2,6 +2,7 @@
   description = "adryd-dotfiles v8";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     laminix = {
       url = "github:jackboykin/laminix";
@@ -85,6 +86,12 @@
             fenix = inputs.fenix.packages."${system}";
           };
           ida-pro = pkgs.callPackage ./nix/packages/ida-pro { };
+          moebius = pkgs.callPackage ./nix/packages/moebius { };
+          inkscape = pkgs.inkscape.overrideAttrs (old: rec {
+            patches = old.patches ++ [
+              ./nix/packages/inkscape/7996.patch
+            ];
+          });
         }
       );
 
@@ -94,6 +101,7 @@
             git
             nano
             curl
+            nh
           ];
         };
       });

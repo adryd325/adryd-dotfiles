@@ -15,23 +15,12 @@
     ./services
     ./desktop
     ./home-manager.nix
+    ./glitter
+    ./networking.nix
+    "${ar_dir}/modules/localhost-dev"
   ];
 
   environment.laminix.enable = true;
-
-  networking.networkmanager.enable = true;
-
-  programs.nix-ld.enable = true;
-
-  networking.firewall = {
-    enable = true;
-    allowedTCPPortRanges = [
-      {
-        from = 13337;
-        to = 13340;
-      }
-    ];
-  };
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
@@ -70,36 +59,41 @@
     kdePackages.kcharselect
     kdePackages.ark
     pavucontrol
-    wireshark
+    wireshark-qt
     helvum
     libreoffice
     shfmt
-    wl-clipboard
-    inkscape
     gimp
     chromium
     gnomeExtensions.system-monitor
-    dnsutils # dig command
-    gcc # readelf
+    self.packages.${system}.inkscape
     self.packages.${system}.moonlight-launcher
     self.packages.${system}.ida-pro
-
+    alacritty
     nodejs
     pnpm
+    aseprite
+
+    # CLI
+    gh
+    wl-clipboard
+    mitmproxy
+    dnsutils # dig command
+    nmap
+    gcc # readelf
+    e2fsprogs # chattr/lsattr
+    openssl
   ];
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     NIXPKGS_ALLOW_UNFREE = "1";
-  };
-
-  programs.nh = {
-    enable = true;
-    clean = {
-      enable = true;
-      extraArgs = "--keep 5 --keep-since 3d";
-    };
-    flake = "${ar_dir}/nix";
+    XDG_SESSION_TYPE = "wayland";
+    SDL_VIDEODRIVER = "wayland";
+    SDL_VIDEO_DRIVER = "wayland";
+    CLUTTER_BACKEND = "wayland";
+    GDK_BACKEND = "wayland";
+    WLR_BACKEND = "vulkan";
   };
 
   programs._1password.enable = true;
@@ -115,10 +109,12 @@
     enable = true;
   };
 
+  programs.wireshark.enable = true;
+
   programs.firefox.enable = true;
 
   programs.appimage = {
-    enable = false;
+    enable = true;
     binfmt = true;
   };
 
@@ -127,6 +123,7 @@
     description = username;
     initialPassword = "Passw0rd";
     extraGroups = [
+      "wireshark"
       "wheel"
       "networkmanager"
       "dialout"
@@ -150,16 +147,16 @@
       automatic = true;
       dates = [ "03:00" ];
     };
-
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 10d";
-    };
   };
 
-  # rtkit allows Pipewire to use the realtime scheduler for increased performance.
-  security.rtkit.enable = true;
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      extraArgs = "--keep 5 --keep-since 3d";
+    };
+    flake = "${ar_dir}";
+  };
 
   fonts.packages = with pkgs; [
     inter
@@ -175,84 +172,5 @@
   environment.extraInit = ''
     export XDG_DATA_DIRS="$XDG_DATA_DIRS:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
   '';
-
-  stylix.enable = true;
-  stylix.autoEnable = false;
-  stylix.enableReleaseChecks = false;
-
-  stylix.base16Scheme = {
-    scheme = "Mellow - Edit";
-    base00 = "#141212";
-    base01 = "#1d1b1b";
-    base02 = "#433e3e";
-    base03 = "#5f5757";
-    base04 = "#817575";
-    base05 = "#c9c7cd";
-    base06 = "#e3e2e5";
-    base07 = "#ffffff";
-    base08 = "#ea83a5";
-    base09 = "#f5a091";
-    base0A = "#e6b99d";
-    base0B = "#90b99f";
-    base0C = "#85b5ba";
-    base0D = "#aca1cf";
-    base0E = "#e29eca";
-    base0F = "#a89898";
-    base10 = "#2d2a2a";
-    base11 = "#393535";
-    base12 = "#f591b2";
-    base13 = "#9dc6ac";
-    base14 = "#f0c5a9";
-    base15 = "#b9aeda";
-    base16 = "#ecaad6";
-    base17 = "#99c9ce";
-  };
-
-  stylix.polarity = "dark";
-
-  stylix.fonts = {
-    sizes = {
-      applications = 10;
-    };
-    sansSerif = {
-      package = pkgs.inter;
-      name = "Inter Display";
-    };
-    serif = {
-      package = pkgs.inter;
-      name = "Inter Display";
-    };
-    monospace = {
-      package = pkgs.agave;
-      name = "Agave";
-    };
-    emoji = {
-      package = pkgs.noto-fonts-monochrome-emoji;
-      name = "Noto Emoji";
-    };
-  };
-
-  stylix.targets.console.enable = true;
-  stylix.targets.gtk.enable = true;
-  stylix.targets.nixos-icons.enable = true;
-  stylix.targets.fontconfig.enable = true;
-
-  networking.nameservers = [
-    "8.8.8.8"
-    "8.8.4.4"
-  ];
-
-  services.resolved = {
-    enable = true;
-    settings.Resolve = {
-      DNSSEC = "true";
-      Domains = [ "~." ];
-      DNSOverTLS = "opportunistic";
-      FallbackDNS = [
-        "8.8.8.8#dns.google"
-        "8.8.4.4#dns.google"
-      ];
-    };
-  };
 
 }

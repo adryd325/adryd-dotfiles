@@ -1,0 +1,1 @@
+7996.patch fixes a crash when dragging items in the layers tab. Modified from https://gitlab.com/inkscape/inkscape/-/merge_requests/7996.patch. I just removed the gitlab ci patch cause it was failing

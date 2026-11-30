@@ -3,6 +3,21 @@
 # bash -c "`curl -s adryd.co/install.sh`"
 # bash -c "`wget -o- adryd.co/install.sh`"
 
+echo
+printf "\x1b[36m  /\  \x1b[0m .adryd (adryd-dotfiles)\n"
+printf "\x1b[36m  \ \ \x1b[0m version 8\n"
+printf "\x1b[36m/~/\_\\\\\x1b[0m\n"
+echo
+
+if [ -p /dev/stdin ]; then
+	printf "\x1b[30;41mERR!\x1b[0m stdin is a pipe. Do not pipe curl/wget to bash. usage:\n"
+	# shellcheck disable=SC2016
+	printf '\x1b[30;41mERR!\x1b[0m bash -c "`curl -s adryd.co/install.sh`"\n'
+	# shellcheck disable=SC2016
+	printf '\x1b[30;41mERR!\x1b[0m bash -c "`wget -o- adryd.co/install.sh`"\n'
+	exit 1
+fi
+
 # Installation dir
 if [ -z "${AR_DIR}" ]; then
 	if [ "${USER}" = "root" ] && [ ! -e /ish ]; then
@@ -117,4 +132,4 @@ checkbash() {
 download || exit 1
 echo "Downloaded to ${AR_DIR}"
 checkbash
-"${AR_DIR}/install.sh"
+NOSPLASH=true "${AR_DIR}/install.sh"

@@ -1,6 +1,7 @@
 ```ansi
-[36m█[0m .adryd (adryd-dotfiles)
-[36m█[0m version 8
+[36m  /\  [0m .adryd (adryd-dotfiles)
+[36m  \ \ [0m version 8
+[36m/~/\_\[0m 
 
 > bash -c "`curl -s adryd.co/install.sh`"
 > bash -c "`wget -o- adryd.co/install.sh`"
@@ -15,7 +16,7 @@ of this configuration portable. Things like my bashrc, inputrc, and gitconfig
 are still installable on just about anything
 
 I'm still quite proud of the archinstall script I made back in v6 if you want to 
-`git checkout` that branch.
+`git checkout` that branch to take a look c:
 
 ## Installation folder
 

@@ -51,10 +51,17 @@
     "imageViewer": true,
     "greentext": true,
     "freeScreenShare": true,
-    "devBanner": true
+    "devBanner": true,
+    "quietLoggers": {
+      "enabled": true,
+      "config": {
+        "xssDefensesOnly": true
+      }
+    }
   },
   "repositories": [
     "https://moonlight-mod.github.io/extensions-dist/repo.json"
   ],
-  "patchAll": true
+  "patchAll": false,
+  "loggerLevel": "info"
 }

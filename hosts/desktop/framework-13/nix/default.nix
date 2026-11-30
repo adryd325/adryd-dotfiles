@@ -13,7 +13,7 @@
 
   imports = [
     ./no-airplane-mode-switch/default.nix
-    "${ar_dir}/modules/nixos-desktop/nixos/default.nix"
+    "${ar_dir}/modules/nixos/default.nix"
     "${ar_dir}/modules/no-yubikey-keyboard/default.nix"
     "${modulesPath}/installer/scan/not-detected.nix"
   ];

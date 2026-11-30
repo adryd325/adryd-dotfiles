@@ -6,7 +6,11 @@ cd "$(dirname "$0")" || exit $?
 source ./lib.sh
 export AR_MODULE="install"
 
-echo -en "\n \x1b[30;46m \x1b[0m .adryd\n \x1b[30;46m \x1b[0m version 8\n\n"
+echo
+echo -e "  \x1b[36m  /\  \x1b[0m .adryd (adryd-dotfiles)"
+echo -e "  \x1b[36m  \ \ \x1b[0m version 8"
+echo -e "  \x1b[36m/~/\_\\\\\x1b[0m " 
+echo 
 
 function askRun {
 	ar::log ask "Detected installation script for this host. Run script \"$1\"? [Y/n]: "
@@ -17,7 +21,7 @@ function askRun {
 function ask {
 	ar::log ask "$1 [Y/n]: "
 	read -r ask
-	if [[ $(echo tr "${ask}" | tr '[:upper:]' '[:lower:]') != "n" ]]; then return 0; fi
+	if [[ $(echo "${ask}" | tr '[:upper:]' '[:lower:]') != "n" ]]; then return 0; fi
 	return 1
 }
 

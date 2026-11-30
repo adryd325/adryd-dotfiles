@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../_/marsh-flake"
+		},
+		{
+			"path": "../_/worldspawn-nix"
+		},
+		{
+			"path": "../_/SappphoSys-flake"
+		}
+	],
+  "settings": {}
+}

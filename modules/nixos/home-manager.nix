@@ -31,7 +31,7 @@
     users.${username} = {
       home.stateVersion = "26.05";
       imports = [
-        "${ar_dir}/modules/nixos-desktop/home-manager/default.nix"
+        "${ar_dir}/modules/home/default.nix"
       ];
     };
   };

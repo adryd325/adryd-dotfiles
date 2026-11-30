@@ -8,6 +8,10 @@
     "editor.defaultFormatter": "mkhl.shfmt",
     "editor.rulers": [80]
   },
+  "[plaintext]": {
+    "editor.rulers": [80],
+    "editor.wordWrap": "on"
+  },
   "[markdown]": {
     "editor.rulers": [80],
     "editor.wordWrap": "off"

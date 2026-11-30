@@ -4,6 +4,8 @@
     ./pipewire.nix
     ./borg.nix
     ./syncthing.nix
+    ./nix-ld.nix
+    ./usbmuxd.nix
   ];
 
   services = {
