@@ -19,6 +19,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # nix-index = {
+    #   url = "github:NixOS/nix-index";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -92,6 +97,14 @@
               ./nix/packages/inkscape/7996.patch
             ];
           });
+
+          # # I'm probably doing something wrong for this to be needed in the first place
+          # nix-index = inputs.nix-index.packages."${system}".default.overrideAttrs (old: rec {
+          #   nativeBuildInputs = old.nativeBuildInputs ++ with pkgs; [
+          #     pkg-config
+          #     zstd
+          #   ];
+          # });
         }
       );
 

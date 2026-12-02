@@ -17,6 +17,7 @@
     ./home-manager.nix
     ./glitter
     ./networking.nix
+    ./stylix
     "${ar_dir}/modules/localhost-dev"
   ];
 
@@ -59,7 +60,7 @@
     kdePackages.kcharselect
     kdePackages.ark
     pavucontrol
-    wireshark-qt
+    wireshark # needed for gui alongside programs.wireshark.enable
     helvum
     libreoffice
     shfmt
@@ -69,6 +70,7 @@
     self.packages.${system}.inkscape
     self.packages.${system}.moonlight-launcher
     self.packages.${system}.ida-pro
+    nix-index
     alacritty
     nodejs
     pnpm
