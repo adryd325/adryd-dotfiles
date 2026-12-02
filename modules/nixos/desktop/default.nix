@@ -12,7 +12,9 @@
   # - notifications, dnd
   # - screenshots
   # - desktop backgrounds
-  # - lock screen
+  # - lock screen with autolock
+  # - blue light screen tint at night
+  # - brightness keys that work
 
   services.greetd = {
     enable = true;
