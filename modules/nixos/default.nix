@@ -89,7 +89,6 @@
   ];
 
   environment.sessionVariables = {
-    AR_GL_VM_OPTS = "-device virtio-vga-gl,hostmem=4G -display spice-app,gl=on -vga none";
     NIXOS_OZONE_WL = "1";
     NIXPKGS_ALLOW_UNFREE = "1";
     XDG_SESSION_TYPE = "wayland";
