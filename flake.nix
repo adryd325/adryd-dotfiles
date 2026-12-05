@@ -1,7 +1,7 @@
 {
   description = "adryd-dotfiles v8";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     laminix = {
@@ -18,11 +18,6 @@
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # nix-index = {
-    #   url = "github:NixOS/nix-index";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -91,20 +86,13 @@
             fenix = inputs.fenix.packages."${system}";
           };
           ida-pro = pkgs.callPackage ./nix/packages/ida-pro { };
+          binary-ninja = pkgs.callPackage ./nix/packages/binary-ninja { };
           moebius = pkgs.callPackage ./nix/packages/moebius { };
           inkscape = pkgs.inkscape.overrideAttrs (old: rec {
             patches = old.patches ++ [
               ./nix/packages/inkscape/7996.patch
             ];
           });
-
-          # # I'm probably doing something wrong for this to be needed in the first place
-          # nix-index = inputs.nix-index.packages."${system}".default.overrideAttrs (old: rec {
-          #   nativeBuildInputs = old.nativeBuildInputs ++ with pkgs; [
-          #     pkg-config
-          #     zstd
-          #   ];
-          # });
         }
       );
 

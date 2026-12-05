@@ -3,5 +3,6 @@
 **/__pycache__
 /modules/discord/moonlight/linux/extensions
 /modules/discord/moonlight/macos/extensions
+/nix/packages/binary-ninja/binaryninja_linux_stable_personal.zip
 /result
 *.qcow2
