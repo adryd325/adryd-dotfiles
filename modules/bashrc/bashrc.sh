@@ -7,6 +7,13 @@ for dir in "${HOME}/.adryd" "${HOME}/.adrydnx" /opt/adryd-dotfiles; do
 	fi
 done
 
+ar_timeout=""
+ar_timeout_cmd="$(command -v timeout)"
+if [[ -x "${ar_timeout_cmd}" ]]; then
+	ar_timeout="${ar_timeout_cmd}"
+fi
+unset ar_timeout_cmd
+
 function ar::prompt::exit_code_color() {
 	if [[ ${ar_lastexit} -eq 0 ]]; then
 		ar_prompt+="\[\e[1;32m\]"
@@ -40,7 +47,15 @@ function ar::prompt::git() {
 	branch=$(git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/\1/')
 	if [[ -n "${branch}" ]]; then
 		local status
-		status="$(git status 2>&1 | tee)"
+		if [[ -n "${ar_timeout}" ]]; then
+			status="$("${ar_timeout}" 0.1 git status 2>&1)"
+			if [[ $? = 124 ]]; then
+				ar_prompt+=" \[\e[32m\]git:(\[\e[31m\]${branch}\[\e[32m\])\[\e[33m\]timeout\[\e[0m\]"
+				return
+			fi
+		else
+			status="$(git status 2>&1 | tee)"
+		fi
 		local bits
 		grep "renamed:" &>/dev/null <<<"${status}" && bits+=">"
 		grep "Your branch is ahead of" &>/dev/null <<<"${status}" && bits+="*"
