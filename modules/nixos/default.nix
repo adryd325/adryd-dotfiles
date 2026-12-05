@@ -70,6 +70,7 @@
     self.packages.${system}.inkscape
     self.packages.${system}.moonlight-launcher
     self.packages.${system}.ida-pro
+    self.packages.${system}.binary-ninja
     nix-index
     alacritty
     nodejs
