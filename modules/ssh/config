@@ -66,3 +66,7 @@ Host unity1
   User service
   HostName 192.168.130.8
   ProxyJump proxmox1
+
+Host unity-build
+  User root
+  HostName 10.142.0.210
