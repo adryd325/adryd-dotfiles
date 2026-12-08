@@ -2,6 +2,7 @@
   stylix.enable = true;
   stylix.autoEnable = false;
   stylix.enableReleaseChecks = false;
+  stylix.polarity = "dark";
 
   stylix.base16Scheme = {
     scheme = "Mellow - Edit";
@@ -24,11 +25,11 @@
     base10 = "#2d2a2a";
     base11 = "#393535";
     base12 = "#f591b2";
-    base13 = "#9dc6ac";
-    base14 = "#f0c5a9";
-    base15 = "#b9aeda";
-    base16 = "#ecaad6";
-    base17 = "#99c9ce";
+    base13 = "#f0c5a9";
+    base14 = "#9dc6ac";
+    base15 = "#99c9ce";
+    base16 = "#b9aeda";
+    base17 = "#ecaad6";
   };
 
   stylix.targets.console.enable = true;

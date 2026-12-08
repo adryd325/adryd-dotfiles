@@ -23,6 +23,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
+    };
   };
 
   outputs =
@@ -37,7 +42,6 @@
         args = {
           inherit inputs;
           self = self;
-          system = "x86_64-linux";
           username = "adryd";
           ar_dir = toString ./.;
         };
@@ -88,6 +92,11 @@
           ida-pro = pkgs.callPackage ./nix/packages/ida-pro { };
           binary-ninja = pkgs.callPackage ./nix/packages/binary-ninja { };
           moebius = pkgs.callPackage ./nix/packages/moebius { };
+          xwayland-satellite = pkgs.xwayland-satellite.overrideAttrs (old: rec {
+            patches = old.patches ++ [
+              ./nix/packages/xwayland-satellite/490.patch
+            ];
+          });
           inkscape = pkgs.inkscape.overrideAttrs (old: rec {
             patches = old.patches ++ [
               ./nix/packages/inkscape/7996.patch

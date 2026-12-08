@@ -1,0 +1,85 @@
+{
+  "layer": "top",
+  "modules-left": ["niri/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "bluetooth",
+    "network",
+    "backlight",
+    "wireplumber",
+    "battery",
+  ],
+
+  "clock": {
+    "format": "{:%H:%M %d/%m/%Y}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+    },
+  },
+
+  "battery": {
+    "format": "BAT {capacity}%",
+    "format-charging": "CHRG {capacity}%",
+    "format-icons": [
+      "&#xf244;",
+      "&#xf243;",
+      "&#xf242;",
+      "&#xf241;",
+      "&#xf240;",
+    ],
+    "tooltip": false,
+  },
+
+  "wireplumber": {
+    "format": "VOL {volume}%",
+    "format-muted": "&#xf026;" /* TODO &#xf6a9; doesn't work */,
+    "scroll-step": 0.25,
+    "format-icons": ["&#xf026;", "&#xf027;", "&#xf6a8;", "&#xf028;"],
+    "tooltip": false,
+  },
+
+  "backlight": {
+    "format": "BRI {}%",
+    "tooltip": false,
+    "scroll-step": 0.25,
+  },
+
+  "network": {
+    "interface": "wlp1s0",
+    "format-wifi": "WIFI ON",
+    "format-disconnected": "NO WIFI",
+    "tooltip": false,
+  },
+
+  /* TODO */
+  "bluetooth": {
+    "format": "",
+    "format-connected": "{device_alias}",
+    "format-disabled": "",
+  },
+
+  "cpu": {
+    "interval": 1,
+    "format": "CPU {usage}%",
+    "states": {
+      "critical": 80,
+      "high": 50,
+      "medium": 5,
+      "low": 0,
+    },
+  },
+  "memory": {
+    "interval": 1,
+    "format": "MEM {}%",
+    "states": {
+      "critical": 90,
+      "high": 75,
+      "normal": 25,
+      "low": 0,
+    },
+  },
+}

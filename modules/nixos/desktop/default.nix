@@ -1,20 +1,31 @@
-{ pkgs, lib, ... }: {
+{
+  pkgs,
+  lib,
+  self,
+  inputs,
+  ...
+}:
+{
   # TODO:
   # - calendar w/caldav
   # - weather
   # - todos
   # - performance mon
-  # - volume and audio devices
+  # - volume
+  # - and audio devices
   # - networkmanager vpn toggle
   # - networkmanager wired wireless toggle
   # - bt toggle and add device
   # - ppd toggles, or just keep it always in power save for laptop
-  # - notifications, dnd
+  # - notifications,
+  # - dnd toggle
+  # - low battery notifications
   # - screenshots
   # - desktop backgrounds
   # - lock screen with autolock
   # - blue light screen tint at night
   # - brightness keys that work
+  # - fix cursors on X11/ parsec,
 
   services.greetd = {
     enable = true;
@@ -56,13 +67,10 @@
 
   programs.waybar.enable = true; # top bar
   environment.systemPackages = with pkgs; [
-    alacritty
-    fuzzel
     swaylock
     mako
-    swayidle
-    swaybg
-    xwayland-satellite # xwayland support
+    networkmanager_dmenu
+    self.packages.${pkgs.stdenv.hostPlatform.system}.xwayland-satellite
   ];
 
   xdg.portal.config.niri = {

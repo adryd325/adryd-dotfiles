@@ -21,5 +21,9 @@
     flatpak.enable = true;
 
     tuned.enable = true;
+
+    gvfs.enable = true;
+
+    upower.enable = true;
   };
 }

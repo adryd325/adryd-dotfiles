@@ -67,10 +67,10 @@
     gimp
     chromium
     gnomeExtensions.system-monitor
-    self.packages.${system}.inkscape
-    self.packages.${system}.moonlight-launcher
-    self.packages.${system}.ida-pro
-    self.packages.${system}.binary-ninja
+    self.packages.${pkgs.stdenv.hostPlatform.system}.inkscape
+    self.packages.${pkgs.stdenv.hostPlatform.system}.moonlight-launcher
+    self.packages.${pkgs.stdenv.hostPlatform.system}.ida-pro
+    self.packages.${pkgs.stdenv.hostPlatform.system}.binary-ninja
     nix-index
     alacritty
     nodejs
@@ -97,6 +97,9 @@
     CLUTTER_BACKEND = "wayland";
     GDK_BACKEND = "wayland";
     WLR_BACKEND = "vulkan";
+    # For as long as xwayland-satellite patch 490 is enabled, this should be double the cursor size in niri.kdl
+    # XCURSOR_SIZE = "48";
+    # XCURSOR_THEME = "Adwaita";
   };
 
   programs._1password.enable = true;
@@ -113,8 +116,6 @@
   };
 
   programs.wireshark.enable = true;
-
-  programs.firefox.enable = true;
 
   programs.appimage = {
     enable = true;
