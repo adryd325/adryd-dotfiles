@@ -1,0 +1,28 @@
+window#waybar {
+  background: #1d1b1b;
+}
+
+#workspaces button {
+  all: unset;
+}
+
+#clock,
+#battery,
+#wireplumber,
+#backlight,
+#temperature,
+#network,
+#bluetooth,
+#window,
+#tray,
+#cpu,
+#memory,
+#workspaces button {
+  font-family: "Comic Code";
+	font-size: 14px;
+  font-weight: 600;
+	margin: 4px;
+  padding: 0px 8px;
+	color: #e3e2e5;
+  /* border-bottom: 2px solid #85b5ba; */
+}

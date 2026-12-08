@@ -1,0 +1,92 @@
+input {
+	keyboard {
+		xkb {
+			layout "us"
+		}
+	}
+	touchpad {
+		natural-scroll
+		click-method "clickfinger"
+	}
+}
+
+cursor {
+  xcursor-theme "Adwaita"
+  xcursor-size 24
+}
+
+layout {
+	gaps 8
+	center-focused-column "never"
+	preset-column-widths {
+		proportion 0.33333
+		proportion 0.5
+		proportion 0.66667
+	}
+	default-column-width {
+	  proportion 0.5
+	}
+	focus-ring {
+		width 0
+		active-color "#433e3e"
+		inactive-color "#433e3e"
+	}
+}
+
+prefer-no-csd
+screenshot-path "~/screenshots/%Y-%m-%d %H-%M-%S.png"
+// spawn-at-startup "waybar"
+spawn-at-startup "wbg" "${./wallpaper.png}"
+
+binds {
+	Mod+Return { spawn "kitty"; }
+	Mod+D { spawn "fuzzel"; }
+	Mod+Shift+Q { close-window; }
+
+	Mod+H { focus-column-left; }
+	Mod+L { focus-column-right; }
+	Mod+J { focus-window-down; }
+	Mod+K { focus-window-up; }
+
+	Mod+Shift+H { move-column-left; }
+	Mod+Shift+L { move-column-right; }
+	Mod+Shift+J { move-window-down; }
+	Mod+Shift+K { move-window-up; }
+
+	Mod+1 { focus-workspace 1; }
+	Mod+2 { focus-workspace 2; }
+	Mod+3 { focus-workspace 3; }
+	Mod+4 { focus-workspace 4; }
+	Mod+5 { focus-workspace 5; }
+	Mod+6 { focus-workspace 6; }
+	Mod+7 { focus-workspace 7; }
+	Mod+8 { focus-workspace 8; }
+	Mod+9 { focus-workspace 9; }
+
+	Mod+Shift+1 { move-column-to-workspace 1; }
+	Mod+Shift+2 { move-column-to-workspace 2; }
+	Mod+Shift+3 { move-column-to-workspace 3; }
+	Mod+Shift+4 { move-column-to-workspace 4; }
+	Mod+Shift+5 { move-column-to-workspace 5; }
+	Mod+Shift+6 { move-column-to-workspace 6; }
+	Mod+Shift+7 { move-column-to-workspace 7; }
+	Mod+Shift+8 { move-column-to-workspace 8; }
+	Mod+Shift+9 { move-column-to-workspace 9; }
+
+	Mod+F { maximize-column; }
+	Mod+Shift+F { fullscreen-window; }
+	Mod+R { switch-preset-column-width; }
+	Mod+C { center-column; }
+
+	Print { screenshot; }
+	Ctrl+Print { screenshot-screen; }
+	Alt+Print { screenshot-window; }
+
+	XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+	XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+	XF86AudioMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+	XF86MonBrightnessUp { spawn "brightnessctl" "set" "5%+"; }
+	XF86MonBrightnessDown { spawn "brightnessctl" "set" "5%-"; }
+
+	Mod+Shift+E { quit; }
+}

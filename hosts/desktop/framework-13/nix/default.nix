@@ -24,6 +24,8 @@
 
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
+  hardware.bluetooth.enable = true;
+
   boot = {
     loader.systemd-boot.extraEntries = {
       "fedoragrub.conf" = ''
