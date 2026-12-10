@@ -1,41 +1,77 @@
-"\e[A": history-search-backward
-"\e[B": history-search-forward
+# inputrc stolen from NixOS who stole it from CentOS (RHEL).
 
 set bell-style none
 
+set meta-flag on
+set input-meta on
+set convert-meta off
+set output-meta on
+set colored-stats on
+
+$if mode=emacs
+
+# for linux console and RH/Debian xterm
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+"\e[5~": beginning-of-history
+"\e[6~": end-of-history
+"\e[3~": delete-char
+"\e[2~": quoted-insert
+"\e[5C": forward-word
+"\e[5D": backward-word
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+
+# for rxvt
+"\e[8~": end-of-line
+
+# for non RH/Debian xterm, can't hurt for RH/DEbian xterm
+"\eOH": beginning-of-line
+"\eOF": end-of-line
+
+# for freebsd console
+"\e[H": beginning-of-line
+"\e[F": end-of-line
+$endif
+
+# Own inputrc
+
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
 # Ignore case when matching and completing paths
-set completion-ignore-case On
+set completion-ignore-case on
 
 # Treat underscores and hyphens the same way for completion purposes
-set completion-map-case On
+set completion-map-case on
 
 # Show me up to 5,000 completion items, don't be shy
 set completion-query-items 5000
 
 # Expand tilde to full path on completion
-set expand-tilde On
+set expand-tilde on
 
 # Preserve caret position while browsing through history lines
-set history-preserve-point On
+set history-preserve-point on
 
 # When completing directories, add a trailing slash
-set mark-directories On
+set mark-directories on
 
 # Do the same for symlinked directories
-set mark-symlinked-directories On
+set mark-symlinked-directories on
 
 # on menu-complete, first display the common prefix, then cycle through the
 # options when hitting TAB
-set menu-complete-display-prefix On
+set menu-complete-display-prefix on
 
 # Don't paginate possible completions
-set page-completions Off
+set page-completions off
 
 # Show multiple completions on first tab press
-set show-all-if-ambiguous On
+set show-all-if-ambiguous on
 
 # Don't re-complete already completed text in the middle of a word
-set skip-completed-text On
+set skip-completed-text on
 
 # Show extra file information when completing, like `ls -F` does
 set visible-stats on

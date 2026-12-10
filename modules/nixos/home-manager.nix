@@ -1,10 +1,10 @@
 {
   username,
-  ar_dir,
   self,
   inputs,
   config,
   system,
+  self',
   ...
 }:
 {
@@ -15,9 +15,8 @@
     extraSpecialArgs = {
       inherit
         inputs
+        self'
         self
-        username
-        ar_dir
         ;
 
       system = system;
@@ -31,7 +30,7 @@
     users.${username} = {
       home.stateVersion = "26.05";
       imports = [
-        "${ar_dir}/modules/home-manager/default.nix"
+        ../../modules/home-manager/default.nix
       ];
     };
   };

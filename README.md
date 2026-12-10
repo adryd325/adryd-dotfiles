@@ -103,6 +103,11 @@ manage both my personal computers and also servers/containers here.
 |   \- iphone-15: iSH alpine for my phone mostly because it's funny and having 
 |                 my ssh config is nice
 |- modules: reusable modules
+|  \- bashrc
+|     |- bashrc.sh
+|     |- install.sh: portable installation script for non-nixos systems
+|     |- common.nix: config def
+|     \- nixos.nix: nixos module
 \- nix: 
   |- lib
   |- packages: packages not in nixpkgs

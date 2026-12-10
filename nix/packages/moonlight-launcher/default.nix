@@ -5,22 +5,9 @@
   pkg-config,
   openssl,
   makeWrapper,
-  fenix,
-  makeRustPlatform,
+  rustPlatform,
 }:
 
-let
-  toolchain = fenix.toolchainOf {
-    channel = "nightly";
-    date = "2025-03-01";
-    sha256 = "sha256-38THa5qhc9b9KN7PTAumE0AZ4X30pDwYPhKUFDUHY/c=";
-  };
-
-  rustPlatform = makeRustPlatform {
-    cargo = toolchain.cargo;
-    rustc = toolchain.rustc;
-  };
-in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moonlight-launcher";
   version = "0.1.13";

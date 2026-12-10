@@ -1,4 +1,4 @@
-{ ar_dir, lib, ... }: {
+{ lib, ... }: {
   security.pki.certificates = [
     # https://github.com/NixOS/nixpkgs/issues/576544
     (lib.readFile ./root.pem)

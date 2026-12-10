@@ -1,8 +1,6 @@
 """
 mitmproxy -s mitm_isdev.py
 I am not responsible if you get banned for platform abuse 
-https://gist.github.com/adryd325/67a09167f6d891a8a3125286160ca5c3
-TODO: fix hosts not appearing properly
 """
 import mitmproxy
 import json

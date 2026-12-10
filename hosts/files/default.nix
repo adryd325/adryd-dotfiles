@@ -1,5 +1,4 @@
 {
-  ar_dir,
   modulesPath,
   ...
 }:

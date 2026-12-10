@@ -1,10 +1,10 @@
 {
   system,
   self,
+  self',
   inputs,
   pkgs,
   username,
-  ar_dir,
   modulesPath,
   lib,
   ...
@@ -12,15 +12,31 @@
 {
   imports = [
     "${modulesPath}/installer/scan/not-detected.nix"
+    inputs.home-manager.nixosModules.home-manager
+    inputs.stylix.nixosModules.stylix
+    inputs.laminix.nixosModules.default
     ./services
-    ./desktop
+    ./gnome
     ./home-manager.nix
     ./glitter
     ./networking.nix
     ./stylix
-    "${ar_dir}/modules/localhost-dev"
+    ../../modules/localhost-dev
+    ../../modules/bashrc/nixos.nix
+    ../../modules/inputrc/nixos.nix
   ];
 
+  time.timeZone = "America/Toronto";
+  i18n.defaultLocale = "en_CA.UTF-8";
+
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
+
+  profiles.desktop.enable = true;
   environment.laminix.enable = true;
 
   boot = {
@@ -67,18 +83,19 @@
     gimp
     chromium
     gnomeExtensions.system-monitor
-    self.packages.${pkgs.stdenv.hostPlatform.system}.inkscape
-    self.packages.${pkgs.stdenv.hostPlatform.system}.moonlight-launcher
-    self.packages.${pkgs.stdenv.hostPlatform.system}.ida-pro
-    self.packages.${pkgs.stdenv.hostPlatform.system}.binary-ninja
-    nix-index
+    self'.legacyPackages.inkscape
+    #self'.moonlight-launcher
+    self'.legacyPackages.ida-pro
+    self'.legacyPackages.binary-ninja
     alacritty
     nodejs
     pnpm
     aseprite
 
     # CLI
+    git
     gh
+    bat
     wl-clipboard
     mitmproxy
     dnsutils # dig command
@@ -86,6 +103,7 @@
     gcc # readelf
     e2fsprogs # chattr/lsattr
     openssl
+    chawan # browser, better than elinks
   ];
 
   environment.sessionVariables = {
@@ -159,7 +177,7 @@
       enable = true;
       extraArgs = "--keep 5 --keep-since 3d";
     };
-    flake = "${ar_dir}";
+    # flake = "${ar_dir}";
   };
 
   fonts.packages = with pkgs; [

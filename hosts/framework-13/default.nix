@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  ar_dir,
   modulesPath,
   ...
 }:
@@ -12,9 +11,8 @@
   networking.hostName = "framework-13";
 
   imports = [
-    ./no-airplane-mode-switch/default.nix
-    "${ar_dir}/modules/nixos/default.nix"
-    "${ar_dir}/modules/no-yubikey-keyboard/default.nix"
+    ../../modules/nixos/default.nix
+
     "${modulesPath}/installer/scan/not-detected.nix"
   ];
 

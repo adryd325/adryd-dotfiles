@@ -95,7 +95,7 @@ function ar::prompt() {
 	ar::prompt::exit_code_color # this also bolds the prompt
 	ar::prompt::arrow
 	ar::prompt::hostname
-	
+
 	# dirname
 	ar_prompt+="\[\e[36m\] \w"
 	ar::prompt::git
@@ -191,11 +191,17 @@ function ar::bashrc::history {
 function ar::bashrc::aliases {
 	[[ -x $(command -v xdg-open) ]] && alias open='xdg-open'
 	[[ -x $(command -v yt-dlp) ]] && alias youtube-dl='yt-dlp'
+
+	# push myself to use better tools
+	[[ -x $(command -v cha) ]] &&
+		! [[ -x $(command -v elinks) ]] && alias elinks='echo you probably want cha'
+
 	if [[ -x $(command -v bat) ]]; then
 		alias bat='bat --theme="base16"'
 		alias cat='bat --theme="base16" --style="plain" --paging="never"'
 		alias less='bat --theme="base16" --style="plain" --paging="always"'
 	fi
+
 	# shellcheck disable=SC2154
 	if [[ "${XDG_SESSION_TYPE}" = "wayland" && -x $(command -v wl-copy) ]]; then
 		alias copy='wl-copy'
@@ -204,6 +210,7 @@ function ar::bashrc::aliases {
 	elif [[ -x $(command -v xclip) ]]; then
 		alias copy='xclip -selection clipboard'
 	fi
+	
 	alias ls='ls --color=auto -v'
 	alias la='ls --color=auto -vA'
 	alias l='ls --color=auto -lahvF'

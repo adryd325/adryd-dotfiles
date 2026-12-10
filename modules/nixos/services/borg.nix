@@ -3,17 +3,16 @@
   config,
   lib,
   username,
-  ar_dir,
   ...
 }:
-let 
+let
   # TODO: investigate using systemd-run to get rid of these hardcoded DBUS addresses
-  
+
   getPasswordScript = pkgs.writeShellScript "borg_get_password.sh" ''
     export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/''${UID}/bus
     export XDG_RUNTIME_DIR=/run/user/''${UID}
     export DISPLAY=:0
-    
+
     # lib.getExe' doesn't seem to behave as expected here. op cant connect to the desktop app socket if I use it.
     /run/wrappers/bin/op read "$1"
   '';
@@ -21,17 +20,17 @@ let
   beforeStartScript = pkgs.writeShellScript "borg_preHook.sh" ''
     # waiting for internet after resume from suspend
     until ${lib.getExe' pkgs.iputils "ping"} your-storagebox.de -c1 -q >/dev/null; do :; done
-    
+
     export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/''${UID}/bus
     export XDG_RUNTIME_DIR=/run/user/''${UID}
     export DISPLAY=:0
-    
+
     ${lib.getExe' pkgs.libnotify "notify-send"} --app-name="Borg" -u critical --wait --transient \
       "Backups are starting momentarily." "Make sure 1Password is running for password prompts and SSH to succeed" &
     NOTIF_PID=$!
     sleep 15
     ${lib.getExe' pkgs.coreutils "kill"} -s int $NOTIF_PID || true
-  
+
   '';
 
   beforeEndScript = pkgs.writeShellScript "borg_postHook.sh" ''
@@ -55,9 +54,9 @@ in
     # Command for manual OPs: borg-job-home
     home = {
 
-      preHook = ''${beforeStartScript}'';
-      postHook = ''${beforeEndScript}'';
-      
+      preHook = "${beforeStartScript}";
+      postHook = "${beforeEndScript}";
+
       persistentTimer = true;
       startAt = "daily";
       user = "${username}";
@@ -97,7 +96,7 @@ in
         # It's fine if I loose dotfiles. The only thing that's important and
         # not defined by this repo are browser history and bookmarks.
         "/home/${username}/.*"
-        
+
         "/home/${username}/Downloads"
 
         # These are sometimes fun to look back on 10 years in the future, but

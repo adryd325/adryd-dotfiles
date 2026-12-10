@@ -1,18 +1,30 @@
-# Shamelessly stolen from marsh https://github.com/marshift/flake/blob/2026/lib/systems.nix
 {
   inputs,
   lib,
 }:
 let
+  inherit (inputs) nixpkgs self;
+  inherit (nixpkgs) lib;
+
   systems = [
     "x86_64-linux"
     "aarch64-linux"
     "aarch64-darwin"
   ];
 
-  forAllSystems =
-    fn: lib.attrsets.genAttrs systems (system: fn inputs.nixpkgs.legacyPackages.${system});
+  # one nixpkgs per system, shared by every host and every output below, so
+  # nothing gets evaluated on a second instance
+  pkgsFor = lib.attrsets.genAttrs systems (
+    system:
+    import nixpkgs {
+      inherit system;
+      config = import ../nixpkgs.nix;
+      overlays = [ ];
+    }
+  );
+
+  forAllSystems = fn: lib.attrsets.mapAttrs (_: fn) pkgsFor;
 in
 {
-  inherit systems forAllSystems;
+  inherit systems forAllSystems pkgsFor;
 }

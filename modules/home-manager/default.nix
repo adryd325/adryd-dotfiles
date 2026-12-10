@@ -1,30 +1,27 @@
 {
   pkgs,
   lib,
-  self,
+  self',
   username,
   inputs,
   ...
 }:
 let
-  mkEntry = (
-    branch: discordName: {
-      name = "Moonlight ${discordName}";
-      exec = "${
-        lib.getExe' self.packages.${pkgs.stdenv.hostPlatform.system}.moonlight-launcher
-          "moonlight-${branch}"
-      } --local /home/${username}/_/moonlight/dist/injector.js %U";
-      icon = "discord";
-      comment = "Moonlight for Discord ${discordName}";
-      categories = [
-        "Network"
-        "InstantMessaging"
-      ];
-      settings = {
-        StartupWMClass = "moonlight-${lib.toLower discordName}";
-      };
-    }
-  );
+  #   mkEntry = (
+  #     branch: discordName: {
+  #       name = "Moonlight ${discordName}";
+  #       exec = "${lib.getExe' self'.legacyPackages.moonlight-launcher "moonlight-${branch}"} --local /home/adryd/_/moonlight/dist/injector.js %U";
+  #       icon = "discord";
+  #       comment = "Moonlight for Discord ${discordName}";
+  #       categories = [
+  #         "Network"
+  #         "InstantMessaging"
+  #       ];
+  #       settings = {
+  #         StartupWMClass = "moonlight-${lib.toLower discordName}";
+  #       };
+  #     }
+  #   );
 in
 {
   stylix = {
@@ -64,10 +61,10 @@ in
 
   programs.alacritty.enable = true;
 
-  xdg.desktopEntries = {
-    moonlight = mkEntry "stable" "Stable";
-    moonlight-canary = mkEntry "canary" "Canary";
-  };
+  # xdg.desktopEntries = {
+  #   moonlight = mkEntry "stable" "Stable";
+  #   moonlight-canary = mkEntry "canary" "Canary";
+  # };
 
   xdg.configFile."niri/config.kdl".source = ./niri.kdl;
   xdg.configFile."waybar/config.jsonc".source = ./waybar.jsonc;
