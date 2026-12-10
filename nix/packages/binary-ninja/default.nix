@@ -31,6 +31,7 @@
   curl,
   openssl,
   libdrm,
+  fetchurl,
 
   binaryNinjaEdition ? "personal",
   forceWayland ? false,
@@ -75,7 +76,10 @@ let
       if useSystemQt then "system-qt" else "bundled-qt"
     }${lib.optionalString useFHS "-unwrapped"}";
     version = "6.0.10905";
-    src = ./binaryninja_linux_stable_personal.zip;
+    src = fetchurl {
+      url = "https://adryd.co/i/packages/binary-ninja/binaryninja_linux_stable_personal.zip";
+      hash = "sha256-5ORm76BtzePRHVhrOYoBewGcRVd16nSKbIMklfO0Lxo=";
+    };
     nativeBuildInputs = [
       makeWrapper
       python3.pkgs.wrapPython
