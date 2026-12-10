@@ -11,6 +11,8 @@ This repo started many years ago as my dotfiles. It has since grown to contain
 system deploy scripts, then server config files, and now nixfiles defining my 
 infrastructure. Oops!
 
+It's grown to be a total mess which I'm working to fix as I learn Nix more.
+
 Despite the fact that I use NixOS as my main OS, I still want to keep some parts
 of this configuration portable. Things like my bashrc, inputrc, and gitconfig
 are still installable on just about anything
