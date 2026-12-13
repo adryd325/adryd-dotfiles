@@ -19,7 +19,9 @@ let
     import nixpkgs {
       inherit system;
       config = import ../nixpkgs.nix;
-      overlays = [ ];
+      overlays = [
+        (import ../overlay)
+      ];
     }
   );
 

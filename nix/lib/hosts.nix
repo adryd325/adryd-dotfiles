@@ -29,7 +29,7 @@ let
     nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = {
-        inherit self inputs; # inputs';
+        inherit self inputs inputs';
 
         self' = inputs'.self;
         username = "adryd"; # TODO: stop depending on this

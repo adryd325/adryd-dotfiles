@@ -83,8 +83,8 @@
     gimp
     chromium
     gnomeExtensions.system-monitor
-    self'.legacyPackages.inkscape
-    #self'.moonlight-launcher
+    inkscape
+    self'.legacyPackages.moonlight-launcher
     self'.legacyPackages.ida-pro
     self'.legacyPackages.binary-ninja
     alacritty
