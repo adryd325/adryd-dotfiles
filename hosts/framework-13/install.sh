@@ -4,10 +4,10 @@ set -eu
 source ../../lib.sh
 AR_MODULE="framework-13"
 
-../../modules/bashrc/install.sh &
-../../modules/inputrc/install.sh &
-../../modules/gitconfig/install.sh &
-../../modules/ssh/install.sh &
-../../modules/vscode/install.sh &
+../../modules/common/bashrc/install.sh &
+../../modules/common/inputrc/install.sh &
+../../modules/common/gitconfig/install.sh &
+../../modules/workstation/cli/ssh/install.sh &
+../../modules/workstation/gui/vscode/install.sh &
 
 wait
