@@ -19,10 +19,33 @@ window#waybar {
 #memory,
 #workspaces button {
   font-family: "Comic Code";
-	font-size: 14px;
+  font-size: 14px;
   font-weight: 600;
-	margin: 4px;
+  margin: 4px;
   padding: 0px 8px;
-	color: #e3e2e5;
+  color: #e3e2e5;
   /* border-bottom: 2px solid #85b5ba; */
+}
+
+#battery.low:not(.charging) {
+  color: #f5a091;
+}
+
+#battery.warn {
+  color: #f5a091;
+  animation: blink 0.5s linear infinite;
+}
+
+#battery.critical {
+  color: #ea83a5;
+  animation: blink 0.5s linear infinite;
+}
+
+@keyframes blink {
+  from {
+    color: #e3e2e5;
+  }
+  to {
+    color: #ea83a5;
+  }
 }

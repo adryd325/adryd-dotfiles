@@ -7,10 +7,11 @@
 }:
 lib.mkIf osConfig._changeMe.profiles.workstation.enable {
   home.packages = with pkgs; [
-    # social
 
+    # social
     telegram-desktop
     signal-desktop
+    teams-for-linux
 
     parsec-bin
     virt-viewer
@@ -45,4 +46,18 @@ lib.mkIf osConfig._changeMe.profiles.workstation.enable {
     inkscape
     gimp
   ];
+
+  xdg.desktopEntries = {
+    signal = {
+      name = "Signal";
+      exec = "signal-desktop --password-store=gnome-libsecret %U";
+      terminal = false;
+      categories = [
+        "Network"
+        "InstantMessaging"
+      ];
+      icon = "signal-desktop";
+    };
+  };
+
 }

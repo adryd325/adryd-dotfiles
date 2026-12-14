@@ -16,4 +16,6 @@ removeAttrs (pkgs.lib.customisation.makeScope pkgs.newScope (self: {
 
   moebius = pkgs.callPackage ./moebius { };
 
+  comic-code-fonts = pkgs.callPackage ./comic-code-fonts { };
+
 })) [ "inputs" ]

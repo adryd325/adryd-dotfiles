@@ -1,8 +1,8 @@
 {
   "telemetry.telemetryLevel": "off",
-  "editor.fontFamily": "'Comic Code', 'monospace', monospace",
+  "editor.fontFamily": "Agave, 'monospace', monospace",
   "editor.fontSize": 14,
-  "terminal.integrated.fontFamily": "'Comic Code', 'monospace', monospace",
+  "terminal.integrated.fontFamily": "Agave, 'monospace', monospace",
   "terminal.integrated.fontSize": 14,
   "window.titleBarStyle": "custom",
   "editor.suggest.showWords": false,
@@ -33,7 +33,7 @@
     "editor.defaultFormatter": "ms-vscode.cpptools"
   },
   // -- end manually configured section --
-  "workbench.colorTheme": "Mellow-Minimal",
+  "workbench.colorTheme": "Mellow",
   "json.schemaDownload.trustedDomains": {
     "https://schemastore.azurewebsites.net/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,

@@ -3,6 +3,8 @@
   lib,
   self',
   osConfig,
+  inputs',
+  unstablePkgs,
   ...
 }:
 let
@@ -23,14 +25,26 @@ let
   );
 in
 lib.mkIf osConfig._changeMe.profiles.workstation.enable {
-  home.packages = with pkgs; [
+  home.packages = [
     self'.packages.moonlight-launcher
-    discord
-    discord-canary
+    unstablePkgs.discord
+    unstablePkgs.discord-canary
+    # Temp until phoenix hits stable
+    pkgs.steam-run-free
   ];
 
   xdg.desktopEntries = {
     moonlight = mkEntry "stable" "Stable";
     moonlight-canary = mkEntry "canary" "Canary";
+    discord-development = {
+      name = "Discord Development";
+      exec = "${lib.getExe pkgs.steam-run-free} /home/adryd/discord-phoenix/bin/discord-phoenix";
+      terminal = false;
+      categories = [
+        "Network"
+        "InstantMessaging"
+      ];
+      icon = "discord";
+    };
   };
 }

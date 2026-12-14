@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  self',
   ...
 }:
 lib.mkIf config._changeMe.profiles.workstation.enable {
@@ -14,6 +15,9 @@ lib.mkIf config._changeMe.profiles.workstation.enable {
     terminus_font_ttf
     unifont
     corefonts
+    agave
+    self'.packages.comic-code-fonts
+    pretendard
     # TODO: Comic Code, Pretendard
   ];
 }

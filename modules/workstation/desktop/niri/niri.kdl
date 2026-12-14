@@ -16,7 +16,7 @@ cursor {
 }
 
 layout {
-	gaps 8
+	gaps 12
 	center-focused-column "never"
 	preset-column-widths {
 		proportion 0.33333
@@ -27,20 +27,25 @@ layout {
 	  proportion 0.5
 	}
 	focus-ring {
-		width 0
-		active-color "#433e3e"
-		inactive-color "#433e3e"
+		width 3
+		active-color "#c9c7cd"
+		inactive-color "#c9c7cd"
 	}
 }
 
 prefer-no-csd
 screenshot-path "~/screenshots/%Y-%m-%d %H-%M-%S.png"
 // spawn-at-startup "waybar"
-spawn-at-startup "wbg" "${./wallpaper.png}"
+// spawn-at-startup "wbg" "${./wallpaper.png}"
 
 binds {
-	Mod+Return { spawn "kitty"; }
-	Mod+D { spawn "fuzzel"; }
+	Mod+Return { spawn "wezterm"; }
+	Mod+D { spawn "rofi" "-show" "drun"; }
+
+
+  Mod+X { switch-focus-between-floating-and-tiling; }
+  Mod+Shift+X { toggle-window-floating; }
+  
 	Mod+Shift+Q { close-window; }
 
 	Mod+H { focus-column-left; }

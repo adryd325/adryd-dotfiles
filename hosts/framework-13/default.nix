@@ -32,6 +32,10 @@
     };
   };
 
+  environment.sessionVariables = {
+    NIXPKGS_ALLOW_UNFREE = "1";
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
   services.fwupd.enable = true;

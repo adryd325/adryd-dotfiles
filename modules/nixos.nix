@@ -3,6 +3,8 @@
   self,
   self',
   inputs,
+  inputs',
+  unstablePkgs,
   lib,
   ...
 }:
@@ -15,7 +17,15 @@
     verbose = true;
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit self self' inputs; };
+    extraSpecialArgs = {
+      inherit
+        self
+        self'
+        inputs
+        inputs'
+        unstablePkgs
+        ;
+    };
 
     users = lib.attrsets.genAttrs config._changeMe.users.users (name: {
       # imports = [ "${self}/homes/${name}" ];

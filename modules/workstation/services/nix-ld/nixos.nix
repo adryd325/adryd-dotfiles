@@ -9,7 +9,8 @@ lib.mkIf config._changeMe.profiles.workstation.enable {
     enable = true;
     # TODO: Decide on a list of packages
     # libraries = with pkgs; [
-    #
+    #   glib
+    #   nspr
     # ];
   };
 }

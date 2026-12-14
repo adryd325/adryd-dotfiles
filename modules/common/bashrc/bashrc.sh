@@ -278,7 +278,7 @@ function ar::bashrc::main {
 
 		# TODO: except for this, we can leave this here since i dont actually have environment stuff setup
 		# with nixos
-		export AR_GL_VM_OPTS="-device virtio-vga-gl,hostmem=4G -display spice-app,gl=on -vga none"
+		export AR_GL_VM_OPTS="-device virtio-vga-gl,hostmem=4G -display sdl,gl=on -vga none"
 
 		# load bash completion. this won't run on nixos.
 		# shellcheck source=/dev/null

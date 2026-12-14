@@ -9,6 +9,9 @@ lib.mkIf config._changeMe.profiles.workstation.enable {
   systemd.oomd.enable = true;
   boot.kernel.sysctl."kernel.sysrq" = 1;
 
+  # needed to be able to adjust brightness
+  # users.groups.video.members = config._changeMe.users.users;
+
   # TODO: Move to nix/ subdir, or genericise out of this
 
   nix = {

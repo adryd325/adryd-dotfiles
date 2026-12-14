@@ -13,7 +13,7 @@
   ],
 
   "clock": {
-    "format": "{:%H:%M %d/%m/%Y}",
+    "format": "{:%b %d %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {
       "mode": "year",
@@ -24,14 +24,12 @@
   "battery": {
     "format": "BAT {capacity}%",
     "format-charging": "CHRG {capacity}%",
-    "format-icons": [
-      "&#xf244;",
-      "&#xf243;",
-      "&#xf242;",
-      "&#xf241;",
-      "&#xf240;",
-    ],
     "tooltip": false,
+    "states": {
+      "low": 20,
+      "warn": 10,
+      "critical": 5,
+    },
   },
 
   "wireplumber": {

@@ -3,7 +3,7 @@
   lib,
 }:
 let
-  inherit (inputs) nixpkgs self;
+  inherit (inputs) nixpkgs nixpkgs-unstable self;
   inherit (nixpkgs) lib;
 
   systems = [
@@ -25,8 +25,24 @@ let
     }
   );
 
+  unstablePkgsFor = lib.attrsets.genAttrs systems (
+    system:
+    import nixpkgs-unstable {
+      inherit system;
+      config = import ../nixpkgs.nix;
+      overlays = [
+        # (import ../overlay)
+      ];
+    }
+  );
+
   forAllSystems = fn: lib.attrsets.mapAttrs (_: fn) pkgsFor;
 in
 {
-  inherit systems forAllSystems pkgsFor;
+  inherit
+    systems
+    forAllSystems
+    pkgsFor
+    unstablePkgsFor
+    ;
 }

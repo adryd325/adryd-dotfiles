@@ -33,6 +33,7 @@ let
 
         self' = inputs'.self;
         username = "adryd"; # TODO: stop depending on this
+        unstablePkgs = pkgsFor.${system};
       };
       modules = [
         {
