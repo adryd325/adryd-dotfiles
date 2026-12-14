@@ -11,10 +11,26 @@
   networking.hostName = "framework-13";
 
   imports = [
-    ../../modules/nixos/default.nix
-
     "${modulesPath}/installer/scan/not-detected.nix"
+    ./localhost-dev
+    ./borg.nix
+    ./syncthing.nix
   ];
+
+  _changeMe = {
+    services.boot-splash.enable = true;
+    services.login-splash.enable = true;
+
+    users.users = [ "adryd" ];
+    users.primaryUser = "adryd";
+    # services.whatever.enable = true;
+
+    profiles.basic.enable = true;
+    profiles.workstation = {
+      enable = true;
+      gnome.enable = true;
+    };
+  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 

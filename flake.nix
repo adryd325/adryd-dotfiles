@@ -52,7 +52,7 @@
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
 
-      legacyPackages = forAllSystems (pkgs: import ./nix/packages { inherit pkgs inputs; });
+      packages = forAllSystems (pkgs: import ./nix/packages { inherit pkgs inputs; });
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
