@@ -17,6 +17,9 @@
     },
     {
       "path": "../_/isabelroses-dotfiles"
+    },
+    {
+      "path": "../_/maeve-oake-nixos-config"
     }
   ],
   "settings": {}

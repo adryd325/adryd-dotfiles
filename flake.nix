@@ -5,6 +5,8 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
+
     home-manager = {
       type = "github";
       owner = "nix-community";
