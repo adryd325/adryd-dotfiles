@@ -5,7 +5,6 @@ lib.mkIf osConfig._changeMe.profiles.workstation.enable {
     autoEnable = false;
 
     targets = {
-      wezterm.enable = true;
       mako.enable = true;
       rofi = {
         enable = false;

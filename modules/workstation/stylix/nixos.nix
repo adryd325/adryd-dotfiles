@@ -54,8 +54,8 @@ lib.mkIf config._changeMe.profiles.workstation.enable {
         name = "Inter Display";
       };
       monospace = {
-        package = pkgs.agave;
-        name = "Agave";
+        package = self'.packages.comic-code-fonts;
+        name = "Comic Code";
       };
       emoji = {
         package = pkgs.noto-fonts-monochrome-emoji;

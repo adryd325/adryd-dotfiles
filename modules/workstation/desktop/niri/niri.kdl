@@ -28,8 +28,7 @@ layout {
 	}
 	focus-ring {
 		width 3
-		active-color "#c9c7cd"
-		inactive-color "#c9c7cd"
+		active-color "#e29eca"
 	}
 }
 
@@ -40,9 +39,12 @@ screenshot-path "~/screenshots/%Y-%m-%d %H-%M-%S.png"
 
 binds {
 	Mod+Return { spawn "wezterm"; }
-	Mod+D { spawn "rofi" "-show" "drun"; }
-
-
+	Mod+D { spawn "rofi" "-show" "combi"; }
+  Mod+Shift+D  { spawn "rofi" "-show" "file-browser-extended"; };
+  Mod+Shift+P { spawn "rofi" "-show" "pm" "-modes" "pm:rofi-power-menu"; }
+  Mod+Shift+C  { spawn "rofi" "-show" "calc"; }
+  Mod+Shift+M { spawn "rofi" "-show" "emoji"; }
+      
   Mod+X { switch-focus-between-floating-and-tiling; }
   Mod+Shift+X { toggle-window-floating; }
   
@@ -95,3 +97,30 @@ binds {
 
 	Mod+Shift+E { quit; }
 }
+
+workspace "W"
+workspace "B"
+workspace "S" // Social
+workspace "P" // Parsec
+
+window-rule {
+  match app-id="firefox"
+  open-on-workspace "B"
+}
+
+window-rule {
+  match app-id="signal"
+  match app-id="discord"
+  match app-id="discord-phoenix"
+  match app-id="org.telegram.desktop"
+  match app-id="Telegram"
+  open-on-workspace "S"
+  block-out-from "screencast"
+}
+
+window-rule {
+  match title="Parsec"
+  open-on-workspace "P"
+}
+
+

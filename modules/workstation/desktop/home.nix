@@ -11,6 +11,7 @@ lib.mkIf osConfig._changeMe.profiles.workstation.twm.enable {
     brightnessctl
     swaybg
     onestepback
+    adwaita-icon-theme
   ];
 
   services.wlsunset = {
@@ -23,6 +24,16 @@ lib.mkIf osConfig._changeMe.profiles.workstation.twm.enable {
   programs.swaylock.enable = true; # Super+Alt+L in the default setting (screen locker)
 
   services.mako.enable = true; # notification daemon
+  services.mako.extraConfig = ''
+    [urgency=low]
+    default-timeout=5000
+
+    [urgency=normal]
+    default-timeout=5000
+
+    [urgency=critical]
+    default-timeout=0
+  '';
 
   services.swayidle.enable = true; # idle management daemon
   services.polkit-gnome.enable = true; # polkit

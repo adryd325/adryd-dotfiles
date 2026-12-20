@@ -1,0 +1,110 @@
+{
+	"layer": "top",
+	"modules-left": ["cpu","temperature","memory","network","bluetooth","tray"],
+	"modules-center": ["custom/media"],
+	"modules-right": ["custom/updates","backlight","pulseaudio","clock","battery","custom/power"],
+
+	"pulseaudio": {
+		"tooltip": true,
+		"scroll-step": 5,
+		"format": "{icon} {volume}%",
+		"format-muted": "{icon} {volume}%",
+		"on-click":"pactl set-sink-mute @DEFAULT_SINK@ toggle",
+		"format-icons": {
+			"default": ["", "", ""]
+		}
+	},
+	"network": {
+		"interface": "wlan0",
+        "interval": 1,
+		"format-wifi": "{essid}  ",
+		"format-linked": "{ifname} (No IP) ",
+		"format-disconnected": "Disconnected ⚠",
+		"format-alt": "{ifname}: {ipaddr}/{cidr}",
+		"tooltip-format": "{essid}   ({signalStrength}%) {bandwidthUpBytes:>4} {bandwidthDownBytes:>4}",
+	},
+    "bluetooth": {
+        "tooltip": true,
+        "format": " {status}",
+        "format-connected": " {device_alias} ({device_battery_percentage}%)",
+        "format-disabled": "",
+    },
+	"backlight": {	
+		"tooltip": false,
+        "device": "intel_backlight",
+		"format": " {}%",
+		"interval":1,
+        "scroll-step":0.25,
+	},
+ 	"battery": {
+		"states": {
+		    "good": 75,
+		    "warning": 25,
+		    "critical": 15
+		},
+		"format": "{icon}  {capacity}%",
+		"format-charging": " {capacity}%",
+		"format-plugged": " {capacity}%",
+		"format-alt": "{time} {icon}",
+		"format-icons": ["", "", "", "", ""]
+	},
+	"tray":{
+		"icon-size":18,
+		"spacing": 10
+	},
+    
+	"clock": {
+        "format": "{:%I:%M %p  %d/%m/%Y}",
+        "timezone": "Canada/Eastern",
+    },
+	"cpu": {
+		"interval": 1,
+		"max-length": 16,
+        "min-length": 16,
+		"format": " {usage:>2}% ({max_frequency:>4} GHz)",
+		"states": {
+			"critical": 80,
+			"high": 50,
+			"medium": 5,
+			"low": 0,
+        },
+	},
+	"temperature": {
+		"thermal-zone": 2,
+		"hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        "warning-threshold": 60,
+		"format": "{temperatureC}°C {icon}",
+		"format-icons": ["", "", ""],
+        "max-length": 8,
+        "min-length": 7,
+	},
+	"memory": {
+		"interval": 1,
+		"format": "  {}%",
+		"max-length": 6,
+        "min-length": 6,
+		"states": {
+			"critical": 90,
+            "high": 75,
+			"normal": 25,
+            "low": 0
+		},
+	},
+	"custom/media": {
+		"interval": 1,
+		"format": "{}",
+		"max-length": 40,
+		"escape": true,
+		"exec": "playerctl metadata --format 'Now playing: \"{{title}}\" by {{artist}}' | sed -e 's/ - Topic//' | sed -e \"s/$(playerctl metadata artist) - //\"",
+		"on-click": "playerctl play-pause",
+		"on-click-right": "playerctl next"
+	},
+	"custom/updates":{
+		"format": "{} Update(s)",
+		"exec": "checkupdates | wc -l",
+		"exec-if": "[[ $(checkupdates | wc -l) != 0 ]]",
+		"interval": 60,
+		"on-click": "kitty /bin/bash 'yay'"
+	},
+}

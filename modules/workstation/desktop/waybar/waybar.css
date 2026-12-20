@@ -32,13 +32,15 @@ window#waybar {
 }
 
 #battery.warn {
+  color: #1d1b1b; 
   background-color: #f5a091;
-  animation: blink 0.5s linear infinite;
+  animation: blink 0.5s alternate infinite;
 }
 
 #battery.critical {
+  color: #1d1b1b; 
   background-color: #ea83a5;
-  animation: blink 0.5s linear infinite;
+  animation: blink 0.5s alternate infinite;
 }
 
 @keyframes blink {
