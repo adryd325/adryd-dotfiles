@@ -21,6 +21,10 @@ Host files
   HostName files.in.adryd.net
   User root
 
+Host auth
+  HostName auth.in.adryd.net
+  User root
+
 Host web
   HostName web.in.adryd.net
   User root
