@@ -10,14 +10,21 @@
         "netbios name" = "files";
         "security" = "user";
         "use sendfile" = "yes";
-        # set if windows xp wont talk to it
-        # "min protocol" = "NT1";
         "hosts allow" = "10.142.0. 10.142.1. 127.0.0.1 localhost";
         "hosts deny" = "0.0.0.0/0";
         "guest account" = "nobody";
         "map to guest" = "bad user";
+
         # Prevent unauthorised users from viewing shares
         "access based share enum" = "yes";
+
+        # Supress errors about hostname mismatch
+        "host msdfs" = "no";
+
+        # Windows XP Compat
+        "min protocol" = "NT1";
+        "lanman auth" = "yes";
+        "ntlm auth" = "yes";
       };
       "data" = {
         "path" = "/mnt/data";
