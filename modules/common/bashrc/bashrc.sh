@@ -222,24 +222,18 @@ function ar::bashrc::aliases {
 	# nix shortcuts
 	if [[ -x $(command -v nix) ]]; then
 		function nrn {
-			# check if path exists
-			if [[ -e "${1%#*}" ]]; then
-				nix run -- "$1" "${@:2}"
-			elif [[ $1 == *"#"* ]] || [[ $1 == *":"* ]]; then
-				nix run -- "$1" "${@:2}"
+			if [[ $1 == *"#"* ]] || [[ $1 == *":"* ]]; then
+				nix run --impure -- "$1" "${@:2}"
 			else # else assume its from nixpkgs
-				nix run -- "nixpkgs#$1" "${@:2}"
+				nix run --impure -- "nixpkgs#$1" "${@:2}"
 			fi
 		}
 
 		function nsh {
-			# check if path exists
-			if [[ -e "${1%#*}" ]]; then
-				AR_NIXSHELL="$1" nix shell -- "$1" "${@:2}"
-			elif [[ $1 == *"#"* ]] || [[ $1 == *":"* ]]; then
-				AR_NIXSHELL="$1" nix shell -- "$1" "${@:2}"
+			if [[ $1 == *"#"* ]] || [[ $1 == *":"* ]]; then
+				AR_NIXSHELL="$1" nix shell --impure -- "$1" "${@:2}"
 			else # else assume its from nixpkgs
-				AR_NIXSHELL="nixpkgs#$1" nix shell -- "nixpkgs#$1" "${@:2}"
+				AR_NIXSHELL="nixpkgs#$1" nix shell --impure -- "nixpkgs#$1" "${@:2}"
 			fi
 		}
 	fi
