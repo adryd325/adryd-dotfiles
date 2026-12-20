@@ -37,5 +37,30 @@ lib.mkIf config._changeMe.profiles.workstation.enable {
     e2fsprogs # chattr/lsattr
     openssl
     chawan # browser, better than elinks
+    ffmpeg
+    yt-dlp
+    gnupg
+    mtr
+    binwalk
+    lsof
+    unzip
+    zip
+    p7zip
+    bzip2
+    cdrtools
+    imagemagick
+    gifski
+    inetutils
+    dig
+    nmap
+    whois
+    usbutils # lsusb
+    pciutils # lspci
+    screen
+    jq
+    espeak-ng
+    aria2
+    # TODO: https://github.com/adryd325/adryd-dotfiles/blob/v6/hosts/popsicle/package-list.sh
+    # there's probably something to grab from here too https://github.com/adryd325/adryd-dotfiles/blob/2c3070da54d1bdaf93272473c86a4eca923b236b/install/macos/packages.sh
   ];
 }
