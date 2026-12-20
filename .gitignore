@@ -1,8 +1,17 @@
+# bweh
 **/.DS_Store
+
+# yea yea
 **/node_modules/
 **/__pycache__
-/modules/discord/moonlight/linux/extensions
-/modules/discord/moonlight/macos/extensions
-/nix/packages/binary-ninja/binaryninja_linux_stable_personal.zip
+
+# moonlight extensions
+/modules/workstation/gui/discord/moonlight/linux/extensions
+/modules/workstation/gui/discord/moonlight/macos/extensions
+
+# build-vm outputs
 /result
 *.qcow2
+
+# vscode workspace with all my friend's repos :)
+references.code-workspace
