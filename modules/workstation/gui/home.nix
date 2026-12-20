@@ -27,13 +27,14 @@ lib.mkIf osConfig._changeMe.profiles.workstation.enable {
     kdePackages.qtsvg
     kdePackages.kcharselect
     kdePackages.ark
-    pavucontrol
-
     wireshark # needed for gui alongside programs.wireshark.enable
     nautilus
     mpv
 
+    prismlauncher
+
     networkmanagerapplet
+    pavucontrol
 
     helvum
     libreoffice
