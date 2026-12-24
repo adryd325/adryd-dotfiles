@@ -268,6 +268,8 @@ function ar::__install_internal {
 	if [[ "${elevated}" = true ]]; then
 		run_as=(sudo)
 	fi
+	# Gross hack for bash3.2
+	# ${run_as[@]+"${run_as[@]}"}
 
 	if [[ "${type}" != "file" ]] && [[ "${type}" != "symlink" ]]; then
 		ar::_lib_log error __install_internal 'argument 1 (type) not of "file" or \
@@ -278,31 +280,31 @@ function ar::__install_internal {
 	if [[ -e "${destination}" ]]; then
 
 		if [[ "${type}" = "symlink" ]] &&
-			[[ "$("${run_as[@]}" readlink "${destination}")" = "${source}" ]]; then
+			[[ "$(${run_as[@]+"${run_as[@]}"} readlink "${destination}")" = "${source}" ]]; then
 			return 0
 		fi
 
 		if [[ "${type}" = "file" ]] &&
-			"${run_as[@]}" cmp -s "${source}" "${destination}"; then
+			${run_as[@]+"${run_as[@]}"} cmp -s "${source}" "${destination}"; then
 			return 0
 		fi
 
-		"${run_as[@]}" mv "${destination}" "${orig}"
+		${run_as[@]+"${run_as[@]}"} mv "${destination}" "${orig}"
 
 		if [[ "${type}" = "symlink" ]]; then
-			"${run_as[@]}" ln -sf "${source}" "${destination}" && return 0
+			${run_as[@]+"${run_as[@]}"} ln -sf "${source}" "${destination}" && return 0
 		fi
 
 		if [[ "${type}" = "file" ]]; then
-			"${run_as[@]}" cp "${source}" "${destination}" && return 0
+			${run_as[@]+"${run_as[@]}"} cp "${source}" "${destination}" && return 0
 		fi
 	else
 		if [[ "${type}" = "symlink" ]]; then
-			"${run_as[@]}" ln -sf "${source}" "${destination}" && return 0
+			${run_as[@]+"${run_as[@]}"} ln -sf "${source}" "${destination}" && return 0
 		fi
 
 		if [[ "${type}" = "file" ]]; then
-			"${run_as[@]}" cp "${source}" "${destination}" && return 0
+			${run_as[@]+"${run_as[@]}"} cp "${source}" "${destination}" && return 0
 		fi
 	fi
 
@@ -412,10 +414,12 @@ function ar::__install_snippet_internal {
 	if [[ "${elevated}" = true ]]; then
 		run_as=(sudo)
 	fi
+	# Gross hack for bash3.2
+	# ${run_as[@]+"${run_as[@]}"}
 
 	# If file doesn't exist, create it
 	if [[ ! -e "${destination}" ]]; then
-		"${run_as[@]}" touch "${destination}"
+		${run_as[@]+"${run_as[@]}"} touch "${destination}"
 	fi
 
 	local scratchfile
@@ -428,8 +432,8 @@ function ar::__install_snippet_internal {
 	local remove_error=0
 	ar::__remove_block "${block_string_start}" "${block_string_end}" \
 		<"${destination}" |
-		"${run_as[@]}" tee "${scratchfile}" >/dev/null &&
-		"${run_as[@]}" mv "${scratchfile}" "${destination}" ||
+		${run_as[@]+"${run_as[@]}"} tee "${scratchfile}" >/dev/null &&
+		${run_as[@]+"${run_as[@]}"} mv "${scratchfile}" "${destination}" ||
 		remove_error=1
 
 	if [[ ${remove_error} == 1 ]]; then
@@ -440,15 +444,15 @@ ar::__remove_block failed"
 
 	# Write block_string_start
 	echo "${block_string_start}" |
-		"${run_as[@]}" tee -a "${destination}" >/dev/null
+		${run_as[@]+"${run_as[@]}"} tee -a "${destination}" >/dev/null
 
 	# Write contents
 	IFS=''
 	while read -r line || [[ -n "${line}" ]]; do
-		echo "${line}" | "${run_as[@]}" tee -a "${destination}" >/dev/null
+		echo "${line}" | ${run_as[@]+"${run_as[@]}"} tee -a "${destination}" >/dev/null
 	done <&0
 	# Write block_string_end
-	echo "${block_string_end}" | "${run_as[@]}" tee -a "${destination}" >/dev/null
+	echo "${block_string_end}" | ${run_as[@]+"${run_as[@]}"} tee -a "${destination}" >/dev/null
 	
 	rm -r "${temp_dir}"
 	return 0

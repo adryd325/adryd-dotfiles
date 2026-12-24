@@ -45,6 +45,9 @@ case "${HOSTNAME}" in
 	"framework-13")
 		[[ "${USER}" != "root" ]] && askRun ./hosts/desktop/framework-13/install.sh
 		;;
+  "macbook-pro-2020")
+    askRun ./hosts/desktop/macbook-pro-2020/install.sh
+    ;;
 	"localhost")
 		# Detect iSH app alpine container
 		if [[ "${USER}" = "root" && -e /ish ]]; then
