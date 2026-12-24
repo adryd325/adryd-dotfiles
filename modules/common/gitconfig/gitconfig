@@ -10,7 +10,7 @@
   program = "op-ssh-sign"
 
 [commit]
-  gpgsign = true  
+#  gpgsign = true  
 
 [push]
   autosetupremote = true
